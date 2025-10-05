@@ -1,0 +1,167 @@
+
+:root{
+  --bg:#ffffff; --text:#1b1b1b; --muted:#6f6b63;
+  --brand:#c9a88f; --brand-2:#8a6f61; --surface:#f6f3f1;
+  --radius:16px; --shadow:0 10px 25px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  color:var(--text); line-height:1.6;
+  background:
+    url('assets/bg-texture.png') repeat fixed,
+    radial-gradient(1200px 600px at 80% -20%, #ead8c940, transparent 60%),
+    radial-gradient(800px 500px at 0% 100%, #d8c2b840, transparent 60%),
+    var(--bg);
+}
+img{max-width:100%;display:block;border-radius:12px}
+.container{width:min(1100px,92%);margin-inline:auto}
+
+/* Watermarks */
+.watermark{position:fixed;top:10vh;bottom:10vh;width:120px;opacity:.05;z-index:0;background:url('assets/logo-brons-goud.png') no-repeat center/contain;pointer-events:none}
+.watermark.left{left:10px}
+.watermark.right{right:10px}
+@media (max-width: 900px){ .watermark{display:none} }
+
+/* Header/Nav */
+.site-header{position:sticky;top:0;background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid #eee;z-index:100}
+.nav-wrap{display:flex;align-items:center;gap:16px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:700}
+.brand-logo{width:58px;height:58px;object-fit:contain;border-radius:10px} /* iets groter zoals je vroeg */
+.brand-name{font-family:"Playfair Display",serif;letter-spacing:.3px}
+.nav{margin-left:auto;display:flex;gap:18px}
+.nav a{color:var(--text);text-decoration:none;font-weight:600;opacity:.8;position:relative;transition:.2s}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:linear-gradient(90deg,var(--brand),var(--brand-2));transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.nav a:hover{opacity:1}
+.nav a.active{opacity:1}
+.nav a.active::after{transform:scaleX(1)}
+.nav-toggle{display:none;margin-left:8px;font-size:22px;background:none;border:none}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:999px;border:1px solid transparent;text-decoration:none;font-weight:700;box-shadow:var(--shadow);transition:all .25s ease;cursor:pointer}
+.btn.small{padding:8px 12px;font-size:.9rem;box-shadow:none}
+.btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff}
+.btn.primary:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.btn.ghost{background:transparent;border-color:#ddd;color:var(--text)}
+.btn.ghost:hover{border-color:#ccc;transform:translateY(-1px)}
+.btn.outline{background:#fff;border-color:#ddd;color:var(--text)}
+
+/* Hero */
+.hero{position:relative;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.hero-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.09);filter:brightness(.6) blur(2px)}
+.hero-gradient{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%,rgba(0,0,0,.3));z-index:-1}
+.hero-inner{padding:88px 0 128px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+.hero h1{font-family:"Playfair Display",serif;font-size:clamp(30px,5vw,56px);line-height:1.08;margin:8px 0}
+.hero .accent{background:linear-gradient(90deg,#fff, #f3e7db);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.1rem;opacity:.95}
+.hero-ctas{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+.hero-card{margin-top:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(4px);padding:10px 14px;border-radius:12px;display:inline-block}
+
+/* Sections */
+.section{padding:72px 0; position:relative; z-index:1}
+.section.alt{background:var(--surface)}
+.section h2{font-family:"Playfair Display",serif;font-size:clamp(24px,4vw,36px);margin:0 0 10px}
+
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease, box-shadow .25s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.12)}
+.card-body{padding:16px;display:flex;flex-direction:column;gap:10px}
+
+/* Layouts */
+.two-col{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+.two-col.reverse{grid-template-columns:.8fr 1.2fr}
+.two-col .media{display:grid;gap:14px}
+
+/* Lists */
+.checklist{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.checklist li{padding-left:26px;position:relative}
+.checklist li::before{content:"✓";position:absolute;left:0;color:var(--brand)}
+
+/* USP */
+.usp{background:var(--surface);padding:32px 0}
+.usp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.usp-item{background:#fff;border-radius:14px;box-shadow:var(--shadow);display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid #eee}
+.usp-icon{flex:0 0 46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.usp-icon svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.8}
+.usp-text h3{margin:0 0 4px;font-family:"Playfair Display",serif;font-size:19px}
+.usp-text p{margin:0;color:var(--muted)}
+
+/* Prices */
+.price-tabs{display:flex;gap:8px;margin:14px 0 8px;flex-wrap:wrap}
+.tab{padding:10px 14px;border-radius:999px;border:1px solid #ddd;background:#fff;cursor:pointer;transition:.2s}
+.tab:hover{border-color:#ccc;transform:translateY(-1px)}
+.tab.active{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-color:transparent}
+.tab-panels .panel{display:none}
+.tab-panels .panel.active{display:block}
+.price-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:12px 0 0}
+.price-col{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:14px}
+.price-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.price-list li{display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:8px 0}
+.price-list li:last-child{border-bottom:none}
+.bullets{list-style:disc;margin-left:18px;color:var(--muted)}
+.price-images{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+
+/* Reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.review{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;transition:transform .25s ease}
+.review:hover{transform:translateY(-3px)}
+.review .by{color:var(--muted);font-weight:600}
+
+/* Booking */
+.booking-form .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.booking-form label{display:flex;flex-direction:column;gap:6px;font-weight:600}
+.booking-form input,.booking-form select,.booking-form textarea{padding:12px;border:1px solid #ddd;border-radius:12px;font:inherit;transition:border-color .2s, box-shadow .2s}
+.booking-form input:focus,.booking-form select:focus,.booking-form textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px #c9a88f33}
+.booking-form .full{grid-column:1/-1}
+.actions{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
+.micro{color:var(--muted);font-size:.9rem}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.map{width:100%;min-height:320px;border:0;border-radius:12px;box-shadow:var(--shadow)}
+
+/* Footer */
+.site-footer{background:#171413;color:#efecea;padding:24px 0}
+.foot-grid{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.socials{display:flex;gap:14px}
+.socials a{color:#efecea;text-decoration:none;opacity:.9;transition:.2s}
+.socials a:hover{opacity:1;transform:translateY(-1px)}
+
+/* Cookie banner */
+.cookie-banner{position:fixed;z-index:1000;left:16px;right:16px;bottom:16px;padding:12px;border-radius:12px;background:#fff;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cookie-banner .btn{box-shadow:none}
+.cookie-banner.hide{display:none}
+
+/* Floating WhatsApp */
+.wa-float{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#25D366,#128C7E);box-shadow:0 10px 20px rgba(0,0,0,.2);z-index:150;color:white}
+.wa-float svg{width:28px;height:28px;fill:white}
+.wa-float:hover{transform:translateY(-2px);filter:brightness(1.05)}
+
+/* Reveal on scroll */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media (max-width: 900px){
+  .nav{display:none}
+  .nav.open{display:flex;position:absolute;top:60px;left:0;right:0;background:#fff;padding:10px;border-bottom:1px solid #eee;flex-direction:column;gap:10px}
+  .nav-toggle{display:block}
+  .brand-logo{width:50px;height:50px}
+  .cards{grid-template-columns:1fr;gap:14px}
+  .two-col,.two-col.reverse{grid-template-columns:1fr;gap:14px}
+  .price-grid{grid-template-columns:1fr}
+  .price-images{grid-template-columns:1fr 1fr}
+  .reviews{grid-template-columns:1fr}
+  .booking-form .grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .hero-inner{padding:64px 0 96px}
+}
+@media (max-width: 560px){
+  .usp-grid{grid-template-columns:1fr}
+  .price-images{grid-template-columns:1fr}
+  .container{width:min(100%,92%)}
+  .wa-float{bottom:76px}
+}

@@ -1,0 +1,9 @@
+{
+  "name": "glow-laser-for-you",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {}
+}
